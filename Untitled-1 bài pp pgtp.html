@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Các Chỉ Tiêu Đánh Giá Chất Lượng Dầu Ôliu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-node {
+            border: 2px solid;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+        }
+        .flowchart-arrow {
+            position: relative;
+            width: 2px;
+            flex-grow: 1;
+            min-height: 40px;
+        }
+        .flowchart-arrow::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 
+    Palette Selection: "Energetic & Playful"
+    #00A0B0 (Blue)
+    #6A4A3C (Brown)
+    #CC333F (Red)
+    #EB6841 (Orange)
+    #EDC951 (Yellow)
+    -->
+
+    <!-- 
+    Infographic Narrative Plan:
+    1. Hero Section: Catchy title and intro to olive oil quality.
+    2. The Pillars of Quality: High-level overview of the 3 evaluation methods.
+    3. Chemical Analysis: Deep dive into Acid Value and Peroxide Value using comparative bar charts.
+    4. Sensory Analysis: Explain positive vs. negative attributes, featuring a radar chart for an ideal profile.
+    5. International Standards: Use a data table for direct comparison of different oil grades.
+    6. Process Flow: An HTML/CSS flowchart showing the two paths (Unrefined vs. Refined) that lead to different quality grades.
+    7. Conclusion: A final takeaway message.
+    -->
+
+    <!-- 
+    Visualization Selection Plan:
+    - Acid Value Comparison: Bar Chart (Chart.js). Goal: Compare. Justification: Best for comparing a single metric across categories. No SVG.
+    - Peroxide Value Comparison: Bar Chart (Chart.js). Goal: Compare. Justification: Clearly shows differences in oxidation limits. No SVG.
+    - Ideal Sensory Profile: Radar Chart (Chart.js). Goal: Organize/Relationships. Justification: Visually represents the balance of key sensory attributes. No SVG.
+    - Grade Comparison Table: Styled HTML Table. Goal: Organize/Compare. Justification: The clearest, most direct way to compare multiple specifications. No SVG.
+    - Processing Flowchart: Structured HTML/CSS with Tailwind. Goal: Organize/Process. Justification: A clear, custom diagram adhering to the NO SVG and NO Mermaid JS constraint.
+    - All SVG and Mermaid JS usage is explicitly prohibited and has been avoided.
+    -->
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center my-8 md:my-12">
+            <h1 class="text-4xl md:text-6xl font-bold" style="color: #00A0B0;">Giải Mã Chất Lượng Dầu Ôliu</h1>
+            <p class="text-lg md:text-xl mt-4 max-w-3xl mx-auto text-gray-600">Khám phá các chỉ tiêu khoa học và cảm quan định hình nên giá trị của một trong những siêu thực phẩm quý giá nhất thế giới.</p>
+        </header>
+
+        <main>
+            <section id="pillars" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8" style="color: #6A4A3C;">3 Trụ Cột Đánh Giá Chất Lượng</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                        <div class="text-5xl mb-4" style="color: #EB6841;">1</div>
+                        <h3 class="text-xl font-bold mb-2">Chỉ Tiêu Hóa Học</h3>
+                        <p class="text-gray-600">Đo lường độ tươi mới và sự biến chất của dầu thông qua các thông số khách quan như chỉ số acid và peroxide.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                        <div class="text-5xl mb-4" style="color: #EDC951;">2</div>
+                        <h3 class="text-xl font-bold mb-2">Chỉ Tiêu Cảm Quan</h3>
+                        <p class="text-gray-600">Sử dụng các giác quan để xác định hương vị đặc trưng, phát hiện các lỗi và phân loại chất lượng cao nhất (Extra Virgin).</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                        <div class="text-5xl mb-4" style="color: #CC333F;">3</div>
+                        <h3 class="text-xl font-bold mb-2">Tiêu Chuẩn Quốc Tế</h3>
+                        <p class="text-gray-600">Tuân thủ các quy định nghiêm ngặt từ các tổ chức như IOS và Codex để đảm bảo tính minh bạch và nhất quán trên toàn cầu.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="chemical-analysis" class="mb-16">
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-2" style="color: #6A4A3C;">Phân Tích Hóa Học: Khoa Học Về Độ Tươi</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Các chỉ số hóa học là bằng chứng không thể chối cãi về chất lượng của quả ôliu và quy trình sản xuất. Hai trong số các chỉ số quan trọng nhất là Chỉ số Acid và Chỉ số Peroxide.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-center mb-2">Chỉ số Acid (Độ Acid Tự Do)</h3>
+                            <p class="text-gray-600 text-center mb-4">Chỉ số này đo lường hàm lượng acid béo tự do, một sản phẩm của sự phân hủy dầu. Chỉ số càng thấp, dầu càng chất lượng, cho thấy quả ôliu được xử lý nhanh chóng và cẩn thận sau khi thu hoạch. Giới hạn tối đa được quy định nghiêm ngặt cho từng loại dầu.</p>
+                            <div class="chart-container">
+                                <canvas id="acidValueChart"></canvas>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-center mb-2">Chỉ số Peroxide</h3>
+                            <p class="text-gray-600 text-center mb-4">Chỉ số này đo lường mức độ oxy hóa ban đầu của dầu. Một giá trị peroxide cao cho thấy dầu đã tiếp xúc nhiều với không khí, ánh sáng hoặc nhiệt độ cao, làm giảm độ tươi và các hợp chất có lợi. Dầu chất lượng cao luôn có chỉ số peroxide rất thấp.</p>
+                            <div class="chart-container">
+                                <canvas id="peroxideValueChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sensory-analysis" class="mb-16">
+                 <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-2" style="color: #6A4A3C;">Phân Tích Cảm Quan: Nghệ Thuật Nếm Thử</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Để được công nhận là 'Extra Virgin', dầu ôliu không chỉ phải vượt qua các bài kiểm tra hóa học mà còn phải hoàn hảo về mặt cảm quan. Một hội đồng chuyên gia sẽ nếm và đánh giá dầu dựa trên các thuộc tính tích cực và tiêu cực.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4 text-center" style="color:#00A0B0">Thuộc Tính Tích Cực (Dấu hiệu chất lượng)</h3>
+                            <ul class="space-y-3">
+                                <li class="p-4 rounded-lg" style="background-color: #e6f6f8;"><strong>Fruity (Hương trái cây):</strong> Mùi hương đặc trưng của quả ôliu tươi, có thể gợi nhớ đến táo xanh, cỏ mới cắt, hoặc atisô.</li>
+                                <li class="p-4 rounded-lg" style="background-color: #e6f6f8;"><strong>Bitter (Vị đắng):</strong> Một vị đắng nhẹ trên lưỡi, là dấu hiệu của dầu tươi và giàu chất chống oxy hóa.</li>
+                                <li class="p-4 rounded-lg" style="background-color: #e6f6f8;"><strong>Pungent (Vị hăng/cay):</strong> Cảm giác cay nhẹ ở cổ họng, cho thấy sự hiện diện của oleocanthal, một hợp chất polyphenol có đặc tính chống viêm.</li>
+                            </ul>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="sensoryRadarChart"></canvas>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+            
+            <section id="standards" class="mb-16">
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-2" style="color: #6A4A3C;">Tiêu Chuẩn Quốc Tế & Phân Loại</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Các tổ chức quốc tế đưa ra những tiêu chuẩn rõ ràng để phân loại dầu ôliu, giúp người tiêu dùng lựa chọn sản phẩm phù hợp. Dưới đây là bảng so sánh các loại dầu phổ biến nhất trên thị trường.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr>
+                                    <th class="p-3 font-bold uppercase bg-gray-200 text-gray-600 border border-gray-300 hidden lg:table-cell">Tiêu chí</th>
+                                    <th class="p-3 font-bold uppercase text-white border border-gray-300 text-center" style="background-color: #00A0B0;">Extra Virgin Olive Oil</th>
+                                    <th class="p-3 font-bold uppercase text-white border border-gray-300 text-center" style="background-color: #EB6841;">Virgin Olive Oil</th>
+                                    <th class="p-3 font-bold uppercase text-white border border-gray-300 text-center" style="background-color: #CC333F;">Refined Olive Oil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white lg:hover:bg-gray-100 flex lg:table-row flex-row lg:flex-row flex-wrap lg:flex-no-wrap mb-10 lg:mb-0">
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 text-center border border-b block lg:table-cell relative lg:static"><span class="lg:hidden absolute top-0 left-0 bg-gray-200 px-2 py-1 text-xs font-bold uppercase">Tiêu chí</span>Chế biến</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Ép lạnh, không qua xử lý hóa học, không tinh luyện.</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Ép lạnh, không tinh luyện, nhưng từ quả chất lượng thấp hơn.</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Đã qua quá trình tinh luyện (xử lý nhiệt, hóa chất) để loại bỏ lỗi.</td>
+                                </tr>
+                                <tr>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 text-center border border-b block lg:table-cell relative lg:static"><span class="lg:hidden absolute top-0 left-0 bg-gray-200 px-2 py-1 text-xs font-bold uppercase">Tiêu chí</span>Chỉ số Acid</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell font-bold" style="color: #00A0B0;">≤ 0.8%</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">≤ 2.0%</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">≤ 0.3%</td>
+                                </tr>
+                                <tr>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 text-center border border-b block lg:table-cell relative lg:static"><span class="lg:hidden absolute top-0 left-0 bg-gray-200 px-2 py-1 text-xs font-bold uppercase">Tiêu chí</span>Cảm quan</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Hoàn hảo, không có lỗi, có hương vị trái cây.</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Có thể có lỗi cảm quan ở mức độ nhẹ.</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Gần như không mùi, không vị.</td>
+                                </tr>
+                                 <tr>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 text-center border border-b block lg:table-cell relative lg:static"><span class="lg:hidden absolute top-0 left-0 bg-gray-200 px-2 py-1 text-xs font-bold uppercase">Tiêu chí</span>Giá trị dinh dưỡng</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Cao nhất, giàu polyphenols và vitamins.</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Tương đối cao.</td>
+                                    <td class="w-full lg:w-auto p-3 text-gray-800 border border-b text-center block lg:table-cell">Thấp hơn đáng kể do quá trình tinh luyện.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="process-flow" class="mb-16">
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-2" style="color: #6A4A3C;">Quy Trình Sản Xuất: Con Đường Dẫn Đến Chất Lượng</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Sự khác biệt cơ bản về chất lượng giữa dầu Extra Virgin và dầu tinh luyện bắt nguồn từ chính quy trình sản xuất.</p>
+                    <div class="flex flex-col md:flex-row justify-center items-stretch gap-8">
+                        <div class="flex-1 flex flex-col items-center p-4 border-2 border-dashed rounded-lg" style="border-color: #00A0B0;">
+                            <h3 class="text-xl font-bold mb-4" style="color: #00A0B0;">Con đường của Dầu Extra Virgin & Virgin</h3>
+                            <div class="flex flex-col items-center w-full">
+                                <div class="flowchart-node w-full" style="border-color: #00A0B0; color: #00A0B0;">Thu hoạch ôliu chất lượng cao</div>
+                                <div class="flowchart-arrow w-full bg-gray-300" style="border-top-color:#00A0B0"></div>
+                                <div class="flowchart-node w-full" style="border-color: #00A0B0; color: #00A0B0;">Nghiền & Ép Lạnh (Cơ học)</div>
+                                <div class="flowchart-arrow w-full bg-gray-300" style="border-top-color:#00A0B0"></div>
+                                <div class="flowchart-node w-full" style="border-color: #00A0B0; color: #00A0B0;">Ly tâm & Lọc Tự nhiên</div>
+                                <div class="flowchart-arrow w-full bg-gray-300" style="border-top-color:#00A0B0"></div>
+                                <div class="flowchart-node w-full font-bold bg-green-100" style="border-color: #00A0B0; color: #00A0B0;">Thành phẩm: Dầu nguyên chất</div>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 flex flex-col items-center p-4 border-2 border-dashed rounded-lg" style="border-color: #CC333F;">
+                            <h3 class="text-xl font-bold mb-4" style="color: #CC333F;">Con đường của Dầu Tinh Luyện</h3>
+                            <div class="flex flex-col items-center w-full">
+                                <div class="flowchart-node w-full" style="border-color: #CC333F; color: #CC333F;">Thu hoạch ôliu chất lượng thấp</div>
+                                <div class="flowchart-arrow w-full bg-gray-300" style="border-top-color:#CC333F"></div>
+                                <div class="flowchart-node w-full" style="border-color: #CC333F; color: #CC333F;">Ép & Trích ly bằng dung môi/nhiệt</div>
+                                <div class="flowchart-arrow w-full bg-gray-300" style="border-top-color:#CC333F"></div>
+                                <div class="flowchart-node w-full" style="border-color: #CC333F; color: #CC333F;">Quy trình Tinh Luyện (Tẩy màu, khử mùi...)</div>
+                                 <div class="flowchart-arrow w-full bg-gray-300" style="border-top-color:#CC333F"></div>
+                                <div class="flowchart-node w-full font-bold bg-red-100" style="border-color: #CC333F; color: #CC333F;">Thành phẩm: Dầu tinh luyện</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+
+        <footer class="text-center mt-8 md:mt-12 py-6 border-t">
+            <p class="text-gray-600">Hiểu rõ các chỉ số chất lượng là chìa khóa để lựa chọn và thưởng thức dầu ôliu một cách trọn vẹn nhất.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function wrapLabel(label) {
+            if (typeof label === 'string' && label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).length > 16 && currentLine.length > 0) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        if(currentLine.length > 0) {
+                           currentLine += ' ' + word;
+                        } else {
+                           currentLine = word;
+                        }
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            }
+            return label;
+        }
+        
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        function initAcidValueChart() {
+            const ctx = document.getElementById('acidValueChart').getContext('2d');
+            const labels = ['Extra Virgin Olive Oil', 'Virgin Olive Oil', 'Refined Olive Oil'];
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels.map(wrapLabel),
+                    datasets: [{
+                        label: 'Giới hạn Acid Tối đa (%)',
+                        data: [0.8, 2.0, 0.3],
+                        backgroundColor: [
+                            '#00A0B0',
+                            '#EB6841',
+                            '#CC333F'
+                        ],
+                        borderColor: [
+                            '#00A0B0',
+                            '#EB6841',
+                            '#CC333F'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Phần trăm Acid Oleic (%)'
+                            }
+                        }
+                    },
+                    ...tooltipTitleCallback
+                }
+            });
+        }
+
+        function initPeroxideValueChart() {
+            const ctx = document.getElementById('peroxideValueChart').getContext('2d');
+            const labels = ['Extra Virgin & Virgin Oil'];
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels.map(wrapLabel),
+                    datasets: [{
+                        label: 'Giới hạn Peroxide Tối đa (mEq O2/kg)',
+                        data: [20],
+                        backgroundColor: [
+                            '#00A0B0'
+                        ],
+                        borderColor: [
+                            '#00A0B0'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'mEq O2/kg'
+                            }
+                        }
+                    },
+                    ...tooltipTitleCallback
+                }
+            });
+        }
+        
+        function initSensoryRadarChart() {
+            const ctx = document.getElementById('sensoryRadarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Fruity (Hương trái cây)', 'Bitter (Vị đắng)', 'Pungent (Vị hăng/cay)'],
+                    datasets: [{
+                        label: 'Hồ Sơ Cảm Quan Lý Tưởng (EVOO)',
+                        data: [8, 6, 7],
+                        fill: true,
+                        backgroundColor: 'rgba(235, 104, 65, 0.2)',
+                        borderColor: '#EB6841',
+                        pointBackgroundColor: '#EB6841',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#EB6841'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                      line: {
+                        borderWidth: 3
+                      }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: false
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            pointLabels: {
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                     ...tooltipTitleCallback
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initAcidValueChart();
+            initPeroxideValueChart();
+            initSensoryRadarChart();
+        });
+    </script>
+</body>
+</html>
